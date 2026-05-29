@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Futuristic Student Dashboard</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Poppins",sans-serif;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top left,#1e3a8a 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#0f766e 0%,transparent 30%),
+      linear-gradient(135deg,#020617,#0f172a,#111827);
+
+      min-height:100vh;
+      color:white;
+      padding:40px;
+      overflow-x:hidden;
+    }
+
+    .container{
+      max-width:1300px;
+      margin:auto;
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .hero h1{
+      font-size:3.7rem;
+      font-weight:800;
+      background:linear-gradient(to right,#38bdf8,#818cf8,#22d3ee);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:10px;
+    }
+
+    .hero p{
+      color:#94a3b8;
+      letter-spacing:1px;
+      font-size:1.1rem;
+    }
+
+    /* SEARCH BAR */
+
+    .search-section{
+      display:flex;
+      justify-content:center;
+      margin-bottom:60px;
+    }
+
+    .search-box{
+      width:600px;
+      max-width:100%;
+      position:relative;
+    }
+
+    .search-box input{
+      width:100%;
+      padding:18px 22px;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(18px);
+      color:white;
+      font-size:1rem;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:
+      inset 0 1px 1px rgba(255,255,255,0.08),
+      0 10px 30px rgba(0,0,0,0.35);
+      transition:0.3s;
+    }
+
+    .search-box input:focus{
+      border-color:#38bdf8;
+      box-shadow:
+      0 0 20px rgba(56,189,248,0.4),
+      0 20px 40px rgba(0,0,0,0.45);
+      transform:translateY(-2px);
+    }
+
+    .search-box input::placeholder{
+      color:#94a3b8;
+    }
+
+    /* STUDENT CARDS */
+
+    .student-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    .student-card{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:25px;
+      transition:0.4s ease;
+      position:relative;
+      overflow:hidden;
+
+      box-shadow:
+      0 15px 40px rgba(0,0,0,0.35),
+      inset 0 1px 1px rgba(255,255,255,0.05);
+    }
+
+    .student-card:hover{
+      transform:translateY(-8px) rotateX(4deg);
+      border-color:#38bdf8;
+      box-shadow:
+      0 20px 50px rgba(56,189,248,0.2);
+    }
+
+    .student-card::before{
+      content:"";
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:rgba(56,189,248,0.15);
+      border-radius:50%;
+      top:-70px;
+      right:-70px;
+      filter:blur(10px);
+    }
+
+    .student-card h2{
+      color:#38bdf8;
+      margin-bottom:20px;
+      font-size:1.9rem;
+      position:relative;
+      z-index:2;
+    }
+
+    .info{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 0;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      position:relative;
+      z-index:2;
+    }
+
+    .info span{
+      color:#94a3b8;
+    }
+
+    .info p{
+      font-weight:600;
+    }
+
+    .badge{
+      margin-top:18px;
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:30px;
+      background:linear-gradient(to right,#06b6d4,#6366f1);
+      font-size:0.85rem;
+      font-weight:600;
+      letter-spacing:1px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* POPUP */
+
+    .popup-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter:blur(10px);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:1000;
+      padding:20px;
+    }
+
+    .popup{
+      width:500px;
+      max-width:100%;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:28px;
+      padding:35px;
+      position:relative;
+
+      transform:perspective(1200px) rotateX(4deg);
+      box-shadow:
+      0 30px 60px rgba(0,0,0,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.08);
+
+      animation:popupShow 0.4s ease;
+    }
+
+    @keyframes popupShow{
+      from{
+        opacity:0;
+        transform:translateY(20px) scale(0.9);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    .popup h2{
+      color:#38bdf8;
+      margin-bottom:25px;
+      font-size:2rem;
+    }
+
+    .popup-info{
+      margin-bottom:15px;
+      padding-bottom:10px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .popup-info span{
+      color:#94a3b8;
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .popup-info p{
+      font-size:1.05rem;
+      font-weight:600;
+    }
+
+    .close-btn{
+      position:absolute;
+      top:15px;
+      right:18px;
+      width:35px;
+      height:35px;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      color:white;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    .close-btn:hover{
+      background:#ef4444;
+      transform:rotate(90deg);
+    }
+
+    .not-found{
+      text-align:center;
+      font-size:1.2rem;
+      color:#f87171;
+    }
+
+    @media(max-width:768px){
+
+      body{
+        padding:20px;
+      }
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+
+    }
+    .back-btn{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:14px;
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+  letter-spacing:0.5px;
+
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+
+  backdrop-filter:blur(12px);
+
+  transition:0.3s ease;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.25),
+  inset 0 1px 1px rgba(255,255,255,0.05);
+}
+
+.back-btn:hover{
+  transform:translateY(-3px);
+  border-color:#38bdf8;
+
+  background:linear-gradient(
+    to right,
+    rgba(56,189,248,0.25),
+    rgba(99,102,241,0.25)
+  );
+
+  box-shadow:
+  0 15px 35px rgba(56,189,248,0.25);
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="hero">
+      <h1>Student Management Portal</h1>
+      <p>AI Powered Futuristic Corporate Dashboard</p>
+      <div style="margin-top:20px;">
+  <a href="/" class="back-btn">← Back Home</a>
+</div>
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-section">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search student by name..."
+        />
+      </div>
+    </div>
+
+    <!-- STUDENT CARDS -->
+
+    <div class="student-grid">
+
+      <% data.forEach((student) => { %>
+
+        <div class="student-card">
+
+          <h2><%= student.name %></h2>
+
+          <div class="info">
+            <span>Email</span>
+            <p><%= student.email %></p>
+          </div>
+
+          <div class="info">
+            <span>Course</span>
+            <p><%= student.course %></p>
+          </div>
+
+          <div class="info">
+            <span>Age</span>
+            <p><%= student.age %></p>
+          </div>
+
+          <div class="badge">
+            ACTIVE STUDENT
+          </div>
+
+        </div>
+
+      <% }) %>
+
+    </div>
+
+  </div>
+
+  <!-- POPUP -->
+
+  <div class="popup-overlay" id="popupOverlay">
+
+    <div class="popup">
+
+      <button class="close-btn" id="closePopup">✕</button>
+
+      <div id="popupContent"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // STUDENT DATA FROM EJS
+
+    const students = <%- JSON.stringify(data) %>;
+
+    const searchInput = document.getElementById("searchInput");
+    const popupOverlay = document.getElementById("popupOverlay");
+    const popupContent = document.getElementById("popupContent");
+    const closePopup = document.getElementById("closePopup");
+
+    // SEARCH FUNCTION
+
+    searchInput.addEventListener("keyup", () => {
+
+      const searchValue = searchInput.value.trim().toLowerCase();
+
+      if(searchValue === ""){
+        popupOverlay.style.display = "none";
+        return;
+      }
+
+      const result = students.find(student =>
+        student.name.toLowerCase().includes(searchValue)
+      );
+
+      if(result){
+
+        popupContent.innerHTML = `
+
+          <h2>${result.name}</h2>
+
+          <div class="popup-info">
+            <span>Email</span>
+            <p>${result.email}</p>
+          </div>
+
+          <div class="popup-info">
+            <span>Course</span>
+            <p>${result.course}</p>
+          </div>
+
+          <div class="popup-info">
+            <span>Age</span>
+            <p>${result.age}</p>
+          </div>
+
+          <div class="badge">
+            VERIFIED STUDENT
+          </div>
+
+        `;
+
+      }else{
+
+        popupContent.innerHTML = `
+          <div class="not-found">
+            No student found
+          </div>
+        `;
+
+      }
+
+      popupOverlay.style.display = "flex";
+
+    });
+
+    // CLOSE POPUP
+
+    closePopup.addEventListener("click", () => {
+      popupOverlay.style.display = "none";
+    });
+
+    // CLOSE WHEN CLICKING OUTSIDE
+
+    popupOverlay.addEventListener("click", (e) => {
+
+      if(e.target === popupOverlay){
+        popupOverlay.style.display = "none";
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

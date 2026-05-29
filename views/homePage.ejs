@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management Portal</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Poppins",sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+
+      background:
+      radial-gradient(circle at top left,#1e3a8a 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#0f766e 0%,transparent 30%),
+      linear-gradient(135deg,#020617,#0f172a,#111827);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:30px;
+
+      color:white;
+      overflow:hidden;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    /* LEFT SECTION */
+
+    .left-section h1{
+
+      font-size:4rem;
+      line-height:1.1;
+
+      margin-bottom:20px;
+
+      background:
+      linear-gradient(to right,#38bdf8,#818cf8,#22d3ee);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+    }
+
+    .left-section p{
+
+      color:#94a3b8;
+
+      font-size:1.1rem;
+      line-height:1.8;
+
+      max-width:500px;
+
+    }
+
+    /* FORM */
+
+    .form-container{
+
+      background:rgba(255,255,255,0.08);
+
+      border:1px solid rgba(255,255,255,0.1);
+
+      backdrop-filter:blur(20px);
+
+      padding:40px;
+
+      border-radius:30px;
+
+      position:relative;
+      overflow:hidden;
+
+      box-shadow:
+      0 30px 60px rgba(0,0,0,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.08);
+
+    }
+
+    .form-container::before{
+
+      content:"";
+
+      position:absolute;
+
+      width:220px;
+      height:220px;
+
+      background:rgba(56,189,248,0.12);
+
+      border-radius:50%;
+
+      top:-80px;
+      right:-80px;
+
+      filter:blur(10px);
+
+    }
+
+    .form-container h2{
+
+      font-size:2rem;
+
+      margin-bottom:30px;
+
+      color:#38bdf8;
+
+      position:relative;
+      z-index:2;
+
+    }
+
+    /* INPUTS */
+
+    .input-group{
+
+      margin-bottom:22px;
+
+      position:relative;
+      z-index:2;
+
+    }
+
+    .input-group label{
+
+      display:block;
+
+      margin-bottom:10px;
+
+      color:#cbd5e1;
+
+      font-size:0.95rem;
+
+    }
+
+    .input-group input{
+
+      width:100%;
+
+      padding:16px 18px;
+
+      border:none;
+      outline:none;
+
+      border-radius:16px;
+
+      background:rgba(255,255,255,0.08);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      color:white;
+
+      font-size:1rem;
+
+      transition:0.3s;
+
+    }
+
+    .input-group input::placeholder{
+      color:#94a3b8;
+    }
+
+    .input-group input:focus{
+
+      border-color:#38bdf8;
+
+      box-shadow:
+      0 0 20px rgba(56,189,248,0.35);
+
+    }
+
+    /* BUTTONS */
+
+    .btn-group{
+
+      display:flex;
+      gap:15px;
+
+      margin-top:10px;
+
+      position:relative;
+      z-index:2;
+
+    }
+
+    button{
+
+      flex:1;
+
+      padding:16px;
+
+      border:none;
+      border-radius:16px;
+
+      cursor:pointer;
+
+      font-size:1rem;
+      font-weight:600;
+
+      transition:0.3s;
+
+    }
+
+    .add-btn{
+
+      background:
+      linear-gradient(to right,#06b6d4,#6366f1);
+
+      color:white;
+
+    }
+
+    .add-btn:hover{
+
+      transform:translateY(-3px);
+
+      box-shadow:
+      0 10px 25px rgba(56,189,248,0.35);
+
+    }
+
+    .view-btn{
+
+      background:rgba(255,255,255,0.08);
+
+      color:white;
+
+      border:1px solid rgba(255,255,255,0.1);
+
+    }
+
+    .view-btn:hover{
+      background:rgba(255,255,255,0.15);
+    }
+
+    /* SUCCESS POPUP */
+
+    .success-popup{
+
+      position:fixed;
+      inset:0;
+
+      background:rgba(0,0,0,0.45);
+
+      backdrop-filter:blur(10px);
+
+      display:none;
+
+      justify-content:center;
+      align-items:center;
+
+      z-index:9999;
+
+    }
+
+    .popup-box{
+
+      width:420px;
+      max-width:90%;
+
+      background:rgba(255,255,255,0.08);
+
+      border:1px solid rgba(255,255,255,0.1);
+
+      backdrop-filter:blur(20px);
+
+      border-radius:28px;
+
+      padding:40px;
+
+      text-align:center;
+
+      color:white;
+
+      transform:perspective(1200px) rotateX(5deg);
+
+      box-shadow:
+      0 30px 60px rgba(0,0,0,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.08);
+
+      animation:popupAnimation 0.4s ease;
+
+    }
+
+    @keyframes popupAnimation{
+
+      from{
+        opacity:0;
+        transform:translateY(20px) scale(0.8);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+
+    }
+
+    .checkmark{
+
+      width:90px;
+      height:90px;
+
+      margin:auto;
+      margin-bottom:25px;
+
+      border-radius:50%;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-size:2.8rem;
+      font-weight:bold;
+
+      background:
+      linear-gradient(to right,#06b6d4,#6366f1);
+
+      box-shadow:
+      0 10px 30px rgba(56,189,248,0.35);
+
+    }
+
+    .popup-box h2{
+
+      font-size:2rem;
+
+      margin-bottom:12px;
+
+      color:#38bdf8;
+
+    }
+
+    .popup-box p{
+
+      color:#cbd5e1;
+
+      line-height:1.7;
+
+      margin-bottom:25px;
+
+    }
+
+    .popup-box button{
+
+      padding:14px 30px;
+
+      border:none;
+      border-radius:14px;
+
+      cursor:pointer;
+
+      font-size:1rem;
+      font-weight:600;
+
+      color:white;
+
+      background:
+      linear-gradient(to right,#06b6d4,#6366f1);
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      .left-section{
+        text-align:center;
+      }
+
+      .left-section p{
+        margin:auto;
+      }
+
+      .left-section h1{
+        font-size:3rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- LEFT -->
+
+    <div class="left-section">
+
+      <h1>
+        Student <br>
+        Management <br>
+        Portal
+      </h1>
+
+      <p>
+        Add and manage students instantly using this futuristic
+        corporate dashboard with modern glassmorphism UI.
+      </p>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="form-container">
+
+      <h2>Add Student</h2>
+
+      <!-- FORM -->
+
+      <form action="/addStudent" method="POST">
+
+        <!-- NAME -->
+
+        <div class="input-group">
+
+          <label>Name</label>
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter student name"
+            required
+          />
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="input-group">
+
+          <label>Email</label>
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter email"
+            required
+          />
+
+        </div>
+
+        <!-- COURSE -->
+
+        <div class="input-group">
+
+          <label>Course</label>
+
+          <input
+            type="text"
+            name="course"
+            placeholder="Enter course"
+            required
+          />
+
+        </div>
+
+        <!-- AGE -->
+
+        <div class="input-group">
+
+          <label>Age</label>
+
+          <input
+            type="number"
+            name="age"
+            placeholder="Enter age"
+            required
+          />
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="btn-group">
+
+          <button
+            type="submit"
+            class="add-btn"
+          >
+            Add Student
+          </button>
+
+          <button
+            type="button"
+            class="view-btn"
+            onclick="window.location.href='/showAll'"
+          >
+            View Students
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- SUCCESS POPUP -->
+
+  <div class="success-popup" id="successPopup">
+
+    <div class="popup-box">
+
+      <div class="checkmark">✓</div>
+
+      <h2>Student Added</h2>
+
+      <p>
+        Student data has been successfully added
+        to the database.
+      </p>
+
+      <button onclick="closePopup()">
+        Continue
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    // SHOW POPUP
+
+    function showPopup(){
+
+      document
+        .getElementById("successPopup")
+        .style.display = "flex";
+
+    }
+
+    // CLOSE POPUP
+
+    function closePopup(){
+
+      document
+        .getElementById("successPopup")
+        .style.display = "none";
+
+    }
+
+  </script>
+
+  <!-- EJS SUCCESS CONDITION -->
+
+  
+
+</body>
+</html>
